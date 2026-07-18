@@ -3,68 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Consulta de Precios · ChileMaquina</title>
-<meta name="description" content="Consulta al instante precios y disponibilidad de máquinas de coser, overlock, repuestos e insumos. ChileMaquina, Viña del Mar.">
+<title>Consulta de Precios | ChileMáquina · Chilecostura</title>
+<meta name="description" content="Consulta al instante precios y disponibilidad de máquinas de coser, overlock, repuestos e insumos. Cotiza directo por WhatsApp. ChileMáquina, Viña del Mar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#1a2233; --muted:#6b7280;
-  --accent:#0f4c81; --accent2:#e8f1f8; --ok:#0a7d4f; --okbg:#e6f5ee;
-  --warn:#b45309; --warnbg:#fdf3e3; --bad:#b91c1c; --badbg:#fdecec;
-  --line:#e5e7eb; --wa:#25d366;
+  --navy:#0f2742; --navy2:#1a4b8c; --gold:#e8b53a; --crema:#f6f4ef;
+  --tinta:#22303f; --borde:#d8d2c2; --blanco:#ffffff; --wa:#25d366;
+  --ok:#0a7d4f; --okbg:#e6f5ee; --warn:#8a6210; --warnbg:#faf0d7;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); padding:16px;}
-.wrap{max-width:860px; margin:0 auto;}
-header{margin-bottom:14px; text-align:center;}
-h1{font-size:1.4rem;}
-.sub{color:var(--muted); font-size:.85rem; margin-top:4px;}
-.searchbox{position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:5;}
-#q{width:100%; font-size:1.15rem; padding:14px 16px; border:2px solid var(--accent); border-radius:12px; background:var(--card); color:var(--ink); outline:none;}
-.controls{display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;}
-.toggle{display:flex; align-items:center; gap:6px; font-size:.9rem; color:var(--muted); cursor:pointer; user-select:none;}
-.toggle input{width:18px; height:18px; accent-color:var(--accent);}
-#count{font-size:.85rem; color:var(--muted); margin-left:auto;}
-.card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-top:10px;}
-.pname{font-weight:600; font-size:1rem; line-height:1.35;}
-.meta{color:var(--muted); font-size:.8rem; margin-top:4px;}
-.prow{display:flex; align-items:baseline; gap:10px; margin-top:8px; flex-wrap:wrap;}
-.price{font-size:1.45rem; font-weight:700; color:var(--accent);}
-.old{color:var(--muted); text-decoration:line-through; font-size:.95rem;}
-.badge{font-size:.78rem; font-weight:600; padding:3px 10px; border-radius:999px;}
+body{font-family:'Archivo', system-ui, sans-serif; background:var(--crema); color:var(--tinta);}
+/* ---------- header ---------- */
+.site-header{background:var(--navy); position:sticky; top:0; z-index:20;}
+.header-inner{max-width:1080px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between;}
+.marca{font-weight:900; font-size:1.15rem; letter-spacing:.04em; color:var(--blanco); text-transform:uppercase;}
+.marca span{color:var(--gold);}
+.header-links{display:flex; gap:18px;}
+.header-links a{color:var(--blanco); text-decoration:none; font-size:.85rem; font-weight:600;}
+.header-links a:hover{color:var(--gold);}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(150deg, #0f2742 0%, #1a4b8c 100%); color:var(--blanco); text-align:center; padding:56px 20px 96px;}
+.kicker{color:var(--gold); font-weight:700; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:14px;}
+.hero h1{font-weight:900; text-transform:uppercase; font-size:clamp(1.9rem, 5vw, 3.2rem); line-height:1.05; display:inline-block; padding-bottom:12px; border-bottom:3px dashed var(--gold);}
+.hero p{max-width:620px; margin:18px auto 0; font-size:.98rem; color:#e8ecf2; line-height:1.55;}
+/* ---------- buscador ---------- */
+.panel{max-width:860px; margin:-52px auto 0; padding:0 16px; position:relative; z-index:5;}
+.searchcard{background:var(--blanco); border:1px solid var(--borde); border-radius:14px; padding:18px; box-shadow:0 12px 30px rgba(15,39,66,.12);}
+#q{width:100%; font-size:1.1rem; font-family:inherit; padding:14px 16px; border:2px solid var(--navy); border-radius:10px; background:var(--crema); color:var(--tinta); outline:none;}
+#q:focus{border-color:var(--navy2);}
+.controls{display:flex; gap:12px; align-items:center; margin-top:10px; flex-wrap:wrap;}
+.toggle{display:flex; align-items:center; gap:7px; font-size:.85rem; font-weight:600; color:var(--tinta); cursor:pointer; user-select:none;}
+.toggle input{width:17px; height:17px; accent-color:var(--navy);}
+#count{font-size:.82rem; font-weight:600; color:#7a8595; margin-left:auto; text-transform:uppercase; letter-spacing:.05em;}
+/* ---------- resultados ---------- */
+.results{max-width:860px; margin:0 auto; padding:14px 16px 30px;}
+.card{background:var(--blanco); border:1px solid var(--borde); border-radius:14px; padding:16px 18px; margin-top:12px;}
+.pname{font-weight:700; font-size:1rem; line-height:1.35; color:var(--navy);}
+.meta{color:#7a8595; font-size:.78rem; font-weight:600; margin-top:4px; text-transform:uppercase; letter-spacing:.04em;}
+.prow{display:flex; align-items:baseline; gap:12px; margin-top:10px; flex-wrap:wrap;}
+.price{font-size:1.55rem; font-weight:900; color:var(--navy);}
+.old{color:#9aa3b0; text-decoration:line-through; font-size:.95rem; font-weight:600;}
+.badge{font-size:.72rem; font-weight:700; padding:4px 11px; border-radius:999px; text-transform:uppercase; letter-spacing:.05em;}
 .instock{background:var(--okbg); color:var(--ok);}
 .lowstock{background:var(--warnbg); color:var(--warn);}
-.nostock{background:var(--badbg); color:var(--bad);}
-.btns{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
-a.btn{font-size:.88rem; font-weight:600; padding:9px 14px; border-radius:8px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; border:1px solid transparent;}
+.nostock{background:#f3e9e9; color:#9c4221;}
+.btns{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+a.btn{font-size:.85rem; font-weight:700; padding:10px 16px; border-radius:10px; text-decoration:none; display:inline-flex; align-items:center; gap:7px; border:2px solid transparent;}
 .bwa{background:var(--wa); color:#fff;}
-.bopen{background:var(--accent2); color:var(--accent); border-color:var(--accent);}
-.variants{margin-top:8px; border-top:1px dashed var(--line); padding-top:8px; font-size:.85rem;}
-.variants div{display:flex; justify-content:space-between; padding:2px 0; color:var(--muted);}
-.hint{text-align:center; color:var(--muted); margin-top:30px; font-size:.9rem; line-height:1.6;}
-.more{width:100%; margin-top:12px; background:var(--accent2); color:var(--accent); border:1px solid var(--accent); font-size:.9rem; font-weight:600; padding:10px; border-radius:8px; cursor:pointer;}
-footer{text-align:center; color:var(--muted); font-size:.78rem; margin:30px 0 10px; line-height:1.6;}
-footer a{color:var(--accent);}
+.bwa:hover{filter:brightness(.95);}
+.bopen{background:transparent; color:var(--navy); border-color:var(--navy);}
+.bopen:hover{background:var(--navy); color:#fff;}
+.variants{margin-top:10px; border-top:2px dashed var(--gold); padding-top:9px; font-size:.85rem;}
+.variants div{display:flex; justify-content:space-between; padding:2px 0; color:#5c6675;}
+.hint{text-align:center; color:#7a8595; margin-top:34px; font-size:.92rem; line-height:1.7;}
+.more{display:block; width:100%; margin-top:14px; background:var(--navy); color:var(--blanco); border:none; font-family:inherit; font-size:.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:13px; border-radius:10px; cursor:pointer;}
+.more:hover{background:var(--navy2);}
+/* ---------- footer ---------- */
+.site-footer{background:var(--navy); color:#c6cedb; text-align:center; font-size:.8rem; padding:26px 16px; margin-top:40px; line-height:1.8;}
+.site-footer a{color:var(--gold); text-decoration:none; font-weight:600;}
+.site-footer .marca{font-size:.95rem; margin-bottom:4px;}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>🧵 Consulta de Precios — ChileMaquina</h1>
-  <div class="sub">Busca entre nuestros productos y cotiza directo por WhatsApp</div>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="marca">Chile<span>Máquina</span></div>
+    <nav class="header-links" aria-label="Enlaces principales">
+      <a href="https://chilemaquina.pro">Ir a la tienda</a>
+      <a href="https://catalogos.chilemaquina.pro">Catálogos</a>
+      <a href="https://cotizaciones.chilemaquina.pro">Cotizaciones</a>
+    </nav>
+  </div>
 </header>
-<div class="searchbox">
-  <input id="q" type="search" placeholder="Ej: overlock 5 hilos, máquina recta, agujas..." autofocus autocomplete="off">
-  <div class="controls">
-    <label class="toggle"><input type="checkbox" id="fstock"> Solo con stock</label>
-    <span id="count"></span>
+<section class="hero">
+  <div class="kicker">Consulta de precios · Respuesta por WhatsApp</div>
+  <h1>Tu precio,<br>al instante</h1>
+  <p>Busca cualquier máquina, repuesto o insumo de nuestro catálogo, revisa su precio y disponibilidad, y cotiza directo por WhatsApp con un solo clic.</p>
+</section>
+<div class="panel">
+  <div class="searchcard">
+    <input id="q" type="search" placeholder="Ej: overlock 5 hilos, máquina recta, agujas..." autofocus autocomplete="off">
+    <div class="controls">
+      <label class="toggle"><input type="checkbox" id="fstock"> Solo con stock</label>
+      <span id="count"></span>
+    </div>
   </div>
 </div>
-<div id="results"></div>
-<footer>
+<div class="results" id="results"></div>
+<footer class="site-footer">
+  <div class="marca">Chile<span>Máquina</span></div>
   Precios en pesos chilenos, actualizados al __FECHA__. Stock referencial.<br>
-  ChileMaquina · Viña del Mar · <a href="https://chilemaquina.pro" target="_blank">chilemaquina.pro</a> · WhatsApp +56 9 4549 4865
+  Viña del Mar · <a href="https://chilemaquina.pro">chilemaquina.pro</a> · WhatsApp +56 9 4549 4865
 </footer>
-</div>
 <script>
 const DATA = __DATA__;
 const BASE = "https://chilemaquina.pro/";
@@ -102,9 +135,8 @@ function render(){
   }
   document.getElementById("count").textContent = res.length + " producto" + (res.length===1?"":"s");
   const cont = document.getElementById("results");
-  if(!q && !onlyStock){ cont.innerHTML = '<div class="hint">Escribe arriba el producto que buscas.<br>Puedes buscar por nombre, marca o tipo — sin importar tildes o mayúsculas.<br><br>💬 Encuentra tu producto y cotiza con un solo clic por WhatsApp.</div>'; return; }
-  const slice = res.slice(0, shown);
-  cont.innerHTML = slice.map(p=>{
+  if(!q && !onlyStock){ cont.innerHTML = '<div class="hint">Escribe arriba el producto que buscas — por nombre, marca o tipo,<br>sin importar tildes o mayúsculas.<br><br>💬 Encuentra tu producto y cotiza con un solo clic por WhatsApp.</div>'; return; }
+  cont.innerHTML = res.slice(0, shown).map(p=>{
     const pr = finalPrice(p);
     const url = BASE + p.u;
     const waText = encodeURIComponent("Hola ChileMaquina 👋 Quiero cotizar:\n🧵 " + p.n + "\n💰 Precio publicado: " + (pr.now?fmt(pr.now):"a consultar") + "\n🔗 " + url);
@@ -123,10 +155,7 @@ function render(){
       + '<a class="btn bwa" href="https://wa.me/'+WA+'?text='+waText+'" target="_blank" rel="noopener">💬 Cotizar por WhatsApp</a>'
       + '<a class="btn bopen" href="'+url+'" target="_blank" rel="noopener">Comprar online ↗</a>'
       + '</div></div>';
-  }).join("");
-  if(res.length > shown){
-    cont.innerHTML += '<button class="more" onclick="shown+=30;render()">Mostrar más ('+(res.length-shown)+' restantes)</button>';
-  }
+  }).join("") + (res.length > shown ? '<button class="more" onclick="shown+=30;render()">Mostrar más ('+(res.length-shown)+' restantes)</button>' : '');
 }
 let deb;
 document.getElementById("q").addEventListener("input", ()=>{ shown=30; clearTimeout(deb); deb=setTimeout(render,120); });
