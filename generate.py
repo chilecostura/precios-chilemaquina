@@ -93,8 +93,9 @@ def build_html(compact_products):
 
 
 def main():
-    login = os.environ.get("JUMPSELLER_LOGIN")
-    authtoken = os.environ.get("JUMPSELLER_AUTHTOKEN")
+    # .strip() elimina espacios y saltos de línea que pueden colarse al pegar
+    login = (os.environ.get("JUMPSELLER_LOGIN") or "").strip()
+    authtoken = (os.environ.get("JUMPSELLER_AUTHTOKEN") or "").strip()
     if not login or not authtoken:
         sys.exit("ERROR: faltan JUMPSELLER_LOGIN y/o JUMPSELLER_AUTHTOKEN")
 
