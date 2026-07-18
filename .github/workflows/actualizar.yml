@@ -1,0 +1,53 @@
+name: Actualizar buscador de precios
+
+on:
+  schedule:
+    # 09:00 UTC = 05:00 en Chile (UTC-4). Corre todos los días.
+    - cron: "0 9 * * *"
+  workflow_dispatch: {}   # permite ejecutarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install requests
+
+      - name: Generar buscador desde Jumpseller
+        run: python generate.py
+        env:
+          JUMPSELLER_LOGIN: ${{ secrets.JUMPSELLER_LOGIN }}
+          JUMPSELLER_AUTHTOKEN: ${{ secrets.JUMPSELLER_AUTHTOKEN }}
+
+      - name: Subir sitio generado
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
